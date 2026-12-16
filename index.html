@@ -193,6 +193,25 @@
         .tree-folder-label .fa-folder, .tree-folder-label .fa-folder-open { color: var(--terminal-amber); font-size: 12px; }
         .tree-children { margin-left: 6px; border-left: 1px solid var(--vs-line); padding-left: 6px; }
 
+        /* Category directories — one level above the project folders */
+        .tree-group { margin-left: 8px; }
+        .tree-group-label {
+            display: flex; align-items: center; gap: 6px; padding: 5px 8px;
+            font-family: 'JetBrains Mono', monospace; font-size: 13px;
+            color: var(--text-secondary); cursor: pointer; border-radius: 6px; user-select: none;
+        }
+        .tree-group-label:hover { background: rgba(255,255,255,0.03); }
+        .tree-group-label .chev { font-size: 10px; color: var(--text-dim); width: 10px; transition: transform 0.15s ease; }
+        .tree-group-label > .fa-solid:not(.chev) { color: var(--text-dim); font-size: 11px; }
+        .tree-group-label .tree-count {
+            margin-left: auto; font-size: 10.5px; color: var(--text-dim);
+            background: rgba(255,255,255,0.05); border-radius: 100px; padding: 1px 7px;
+        }
+        .tree-group.collapsed .chev { transform: rotate(-90deg); }
+        .tree-group.collapsed .tree-group-children { display: none; }
+        .tree-group-children { margin-left: 6px; border-left: 1px solid var(--vs-line); padding-left: 2px; }
+        .tree-group-children .tree-folder { margin-left: 4px; }
+
         /* Project rows (files) — class kept for JS hooks */
         .project-item {
             display: flex; align-items: center; gap: 8px;
@@ -485,6 +504,18 @@
       border: 1px solid rgba(34,197,94,0.4); border-radius: 100px; padding: 2px 8px;
     }
     .m-badge.dev { color: var(--warning-color); border-color: rgba(234,179,8,0.45); }
+    .m-group {
+      display: flex; align-items: center; gap: 9px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim);
+      margin: 30px 0 2px; padding: 0 2px;
+    }
+    .m-group:first-child { margin-top: 4px; }
+    .m-group i { color: var(--terminal-orange); font-size: 12px; }
+    .m-group span {
+      margin-left: auto; letter-spacing: 0; font-size: 11px;
+      background: rgba(255,255,255,0.05); border-radius: 100px; padding: 2px 8px;
+    }
     .m-card-desc { color: var(--text-secondary); font-size: 14px; line-height: 1.65; margin: 10px 0 12px; }
     .m-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0 0 14px; }
     .m-tags li {
@@ -891,6 +922,12 @@
     .exp-when { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-dim); white-space: nowrap; }
     .exp-title { color: var(--terminal-orange); font-size: 13.5px; font-weight: 500; margin-top: 3px; }
     .exp-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-dim); margin: 4px 0 12px; }
+    .exp-tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 400;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--text-dim);
+      border: 1px solid var(--border-color); border-radius: 100px; padding: 2px 7px;
+      margin-left: 7px; vertical-align: 1.5px;
+    }
     .exp-group { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em;
                  text-transform: uppercase; color: var(--text-dim); margin: 16px 0 8px; }
     .exp-list { list-style: none; margin: 0 0 4px; padding: 0; }
@@ -1230,7 +1267,7 @@
                                     <div class="welcome-h">Start</div>
                                     <div class="welcome-action" onclick="window.startTour && window.startTour()"><i class="fa-solid fa-route"></i> Take the tour <span class="desc">— 5 stops, 30 seconds</span></div>
                                     <div class="welcome-action" onclick="document.getElementById('terminalInput').focus()"><i class="fa-solid fa-terminal"></i> Use the terminal <span class="desc">— type <code style="color:inherit">help</code></span></div>
-                                    <div class="welcome-action" onclick="loadProject('uplift')"><i class="fa-solid fa-folder-open"></i> Open a project <span class="desc">— pick from Explorer</span></div>
+                                    <div class="welcome-action" onclick="loadProject('kappit')"><i class="fa-solid fa-folder-open"></i> Open a project <span class="desc">— pick from Explorer</span></div>
                                     <a class="welcome-action" href="https://github.com/jhb09808" target="_blank" style="text-decoration:none"><i class="fa-brands fa-github"></i> Browse GitHub <span class="desc">— @jhb09808</span></a>
                                 </div>
                                 <div class="welcome-recents">
@@ -1404,11 +1441,12 @@
                 name: 'kAppit',
                 codename: 'kappit',
                 icon: 'fa-map-location-dot',
-                description: 'A map-first app for Filipinos abroad: kababayan nearby, home-cooked meals with open seats, community events and Filipino-owned businesses, sorted by distance instead of by feed. Location privacy was designed first — every pin renders 200–400 m from its real position with a fixed per-person offset so it cannot be averaged back to an address, exact coordinates never leave the database, a host\'s address is only released after they confirm you, and being on the map at all is opt-in. Launching first in the South Bay of San Diego.',
-                tech: ['Product Design', 'Design System', 'Geospatial', 'Location Privacy', 'HTML/CSS', 'Inline SVG'],
+                description: 'A map-first community app for the Filipino diaspora: kababayan nearby, home-cooked meals with open seats, events and Filipino-owned businesses, sorted by distance instead of by feed. Founded it and built the whole thing — concept, research, brand, design system and full stack. Privacy came first: coordinates are offset 200–400 m per record and exact positions never leave the server, venue addresses unlock only after the host confirms you, and all of it is enforced in Postgres with row-level security. Working prototype, pre-launch, opening first in the South Bay of San Diego.',
+                tech: ['React', 'TypeScript', 'React Native', 'Supabase', 'PostgreSQL/PostGIS', 'MapLibre GL', 'Row-Level Security', 'Design Systems'],
                 url: 'https://jeromebustarga.com/kAppit/',
                 urlLabel: 'Product site',
                 previewSrc: 'kAppit/',
+                github: 'https://github.com/jhb09808/kAppit',
                 linkedin: 'https://www.linkedin.com/company/kappit',
                 preview: 'live',
                 status: 'dev'
@@ -1509,6 +1547,55 @@
             }
         };
 
+        /* The shape of the repository. Projects that belong together live in a
+           category directory; the rest sit at the top level. This one list is
+           the order of the explorer, the terminal filesystem and the mobile
+           list — nothing else decides it. */
+        const GROUPS = {
+            apps:    { label: 'Apps',            icon: 'fa-mobile-screen-button' },
+            django:  { label: 'Django Projects', icon: 'fa-server' },
+            shopify: { label: 'Shopify',         icon: 'fa-bag-shopping' },
+            fun:     { label: 'Fun Projects',    icon: 'fa-flask' }
+        };
+        const TREE = [
+            { group: 'apps',    children: ['kappit', 'bluejay'] },
+            { project: 'floodwatch' },
+            { project: 'mirror' },
+            { project: 'pandelino' },
+            { group: 'django',  children: ['uplift', 'r2s'] },
+            { group: 'shopify', children: ['ijay'] },
+            { group: 'fun',     children: ['decay', 'ledger', 'koneksyon'] }
+        ];
+
+        /* A project left out of TREE would silently disappear from the whole
+           site, so anything unplaced is appended at the top level instead. */
+        (function () {
+            const placed = {};
+            TREE.forEach(function (n) {
+                (n.group ? n.children : [n.project]).forEach(function (k) { placed[k] = 1; });
+            });
+            TREE.forEach(function (n) {
+                if (n.group) n.children = n.children.filter(function (k) { return projects[k]; });
+            });
+            Object.keys(projects).forEach(function (k) {
+                if (!placed[k]) TREE.push({ project: k });
+            });
+        })();
+
+        window.TREE = TREE;
+        window.GROUPS = GROUPS;
+        /* '' for a top-level project, otherwise its category directory. */
+        function groupOf(key) {
+            for (let i = 0; i < TREE.length; i++) {
+                if (TREE[i].group && TREE[i].children.indexOf(key) !== -1) return TREE[i].group;
+            }
+            return '';
+        }
+        /* The project's path from the repository root: 'django/uplift'. */
+        function dirOf(key) { const g = groupOf(key); return g ? g + '/' + key : key; }
+        window.groupOf = groupOf;
+        window.dirOf = dirOf;
+
         let currentProject = null;
         let commandHistory = [];
         let historyIndex = -1;
@@ -1547,11 +1634,10 @@
             }
         });
 
-        /* A small filesystem mirroring the explorer, so cd/ls/pwd behave like a
-           shell: the category folders are directories and each project is a file. */
-        /* The terminal walks the same tree: each project is a directory and its
-           files are the entries inside. Built lazily so it always matches FILES. */
-        function fsDirs() { return Object.keys(projects); }
+        /* The terminal walks the same tree the explorer draws, two levels deep:
+           ~/<category>/<project>/<file>, or ~/<project>/<file> for a project
+           that is not in a category. Files are read from the DOM so the shell
+           can never disagree with what is on screen. */
         function fsFiles(dir) {
             const el = document.querySelector('.tree-folder[data-folder="' + dir + '"]');
             if (!el) return [];
@@ -1561,6 +1647,71 @@
         let cwd = [];                                   // [] is home
         let prevCwd = [];                               // for `cd -`
         function pathStr(c) { c = c || cwd; return c.length ? '~/' + c.join('/') : '~'; }
+
+        /* What a path points at, or null if it points at nothing. */
+        function nodeAt(parts) {
+            if (!parts.length) return { type: 'home' };
+            if (parts.length === 1) {
+                if (GROUPS[parts[0]]) return { type: 'group', key: parts[0] };
+                if (projects[parts[0]] && !groupOf(parts[0])) return { type: 'project', key: parts[0] };
+                return null;
+            }
+            if (parts.length === 2 && groupOf(parts[1]) === parts[0]) {
+                return { type: 'project', key: parts[1] };
+            }
+            return null;
+        }
+        /* The entries inside a path: directories at home and inside a category,
+           files inside a project. */
+        function listAt(parts) {
+            const n = nodeAt(parts);
+            if (!n) return null;
+            if (n.type === 'home') {
+                return TREE.map(function (t) { return { name: t.group || t.project, dir: true }; });
+            }
+            if (n.type === 'group') {
+                const node = TREE.filter(function (t) { return t.group === n.key; })[0];
+                return node.children.map(function (k) { return { name: k, dir: true }; });
+            }
+            return fsFiles(n.key).map(function (f) { return { name: f, dir: false }; });
+        }
+        /* Resolves an argument against the current directory, honouring ~, /,
+           . and .. — plus the convenience that a bare project name jumps
+           straight to that project from anywhere. */
+        function resolvePath(arg) {
+            arg = String(arg == null ? '' : arg);
+            const absolute = /^[~/]/.test(arg);
+            const raw = arg.replace(/^[~/]+/, '').split('/').filter(Boolean);
+            const parts = (absolute ? [] : cwd.slice()).concat(raw);
+            const out = [];
+            for (let i = 0; i < parts.length; i++) {
+                if (parts[i] === '.') continue;
+                if (parts[i] === '..') { out.pop(); continue; }
+                out.push(parts[i]);
+            }
+            if (nodeAt(out)) return out;
+            const bare = arg.replace(/\/+$/, '');
+            if (projects[bare]) { const g = groupOf(bare); return g ? [g, bare] : [bare]; }
+            return null;
+        }
+        /* Resolves an argument to something openable: a project (its README) or
+           one file inside a project. */
+        function resolveFile(arg) {
+            const asDir = resolvePath(arg);
+            if (asDir) {
+                const n = nodeAt(asDir);
+                return n.type === 'project' ? { key: n.key, file: null } : null;
+            }
+            const bits = String(arg).replace(/\/+$/, '').split('/').filter(Boolean);
+            if (!bits.length) return null;
+            const name = bits[bits.length - 1];
+            const dir = resolvePath(bits.slice(0, -1).join('/') || '.');
+            if (!dir) return null;
+            const n = nodeAt(dir);
+            if (!n || n.type !== 'project') return null;
+            if (fsFiles(n.key).indexOf(name) === -1) return null;
+            return { key: n.key, file: name };
+        }
         function syncPrompt() {
             const el = document.getElementById('promptPath');
             if (el) el.textContent = ':' + pathStr() + '$';
@@ -1605,51 +1756,65 @@
             } else if (mainCmd === 'clear' || mainCmd === 'cls') {
                 terminalHistory.innerHTML = '';
             } else if (mainCmd === 'ls' || mainCmd === 'list' || mainCmd === 'dir') {
-                const target = arg ? (arg === '~' ? [] : (projects[arg.replace(/\/$/, '')] ? [arg.replace(/\/$/, '')] : null)) : cwd;
-                if (target === null) {
+                const target = arg ? resolvePath(arg) : cwd;
+                const entries = target && listAt(target);
+                if (!entries) {
                     addOutput('ls: no such directory: ' + arg, 'output-error');
-                } else if (target.length === 0) {
-                    fsDirs().forEach(function (d) { addOutput(d + '/', 'output-dir'); });
+                } else if (!entries.length) {
+                    addOutput('(empty)', 'output');
+                } else if (entries[0].dir) {
+                    entries.forEach(function (e) { addOutput(e.name + '/', 'output-dir'); });
                 } else {
-                    const files = fsFiles(target[0]);
-                    addOutput(files.length ? files.join('    ') : '(empty)', 'output');
+                    addOutput(entries.map(function (e) { return e.name; }).join('    '), 'output');
                 }
             } else if (mainCmd === 'tree') {
                 addOutput('~', 'output-dir');
-                const dirs = fsDirs();
-                dirs.forEach(function (d, di) {
-                    const lastDir = di === dirs.length - 1;
-                    addOutput((lastDir ? '└── ' : '├── ') + d + '/', 'output-dir');
-                    const files = fsFiles(d);
-                    files.forEach(function (f, fi) {
-                        addOutput((lastDir ? '    ' : '│   ') + (fi === files.length - 1 ? '└── ' : '├── ') + f, 'output');
+                /* Draws the whole repository, indenting each level under the
+                   branch that owns it. */
+                const walk = function (parts, prefix) {
+                    const entries = listAt(parts) || [];
+                    entries.forEach(function (e, i) {
+                        const last = i === entries.length - 1;
+                        addOutput(prefix + (last ? '└── ' : '├── ') + e.name + (e.dir ? '/' : ''),
+                                  e.dir ? 'output-dir' : 'output');
+                        if (e.dir) walk(parts.concat(e.name), prefix + (last ? '    ' : '│   '));
                     });
-                });
+                };
+                walk([], '');
             } else if (mainCmd === 'cd') {
                 const dest = (arg || '').replace(/\/$/, '');
                 if (!dest || dest === '~' || dest === 'home') {
                     prevCwd = cwd; cwd = [];
                 } else if (dest === '-') {
                     const t = cwd; cwd = prevCwd; prevCwd = t; addOutput(pathStr(), 'output');
-                } else if (dest === '..') {
-                    if (!cwd.length) addOutput('Already at ~', 'output');
-                    else { prevCwd = cwd; cwd = []; }
                 } else if (dest === '.') {
                     /* stay put */
-                } else if (projects[dest]) {
-                    prevCwd = cwd; cwd = [dest];
-                } else if (cwd.length && fsFiles(cwd[0]).indexOf(dest) !== -1) {
-                    addOutput('cd: not a directory: ' + dest, 'output-error');
-                    addOutput('Try "open ' + dest + '" to open it.', 'output');
+                } else if (dest === '..' && !cwd.length) {
+                    addOutput('Already at ~', 'output');
                 } else {
-                    addOutput('cd: no such directory: ' + dest, 'output-error');
+                    const to = resolvePath(dest);
+                    if (to) {
+                        prevCwd = cwd; cwd = to;
+                        /* Stepping into a project directory selects it, so that
+                           `info` and the Outline follow the shell. */
+                        const n = nodeAt(to);
+                        if (n.type === 'project') {
+                            currentProject = n.key;
+                            if (window.renderOutline) window.renderOutline(projects[n.key]);
+                        }
+                    } else if (resolveFile(dest)) {
+                        addOutput('cd: not a directory: ' + dest, 'output-error');
+                        addOutput('Try "open ' + dest + '" to open it.', 'output');
+                    } else {
+                        addOutput('cd: no such directory: ' + dest, 'output-error');
+                    }
                 }
                 syncPrompt();
             } else if (mainCmd === 'info') {
                if (currentProject && projects[currentProject]) {
                     const p = projects[currentProject];
                     addOutput(`Project: ${p.name}`, 'output-success');
-                    addOutput(`Codename: /${p.codename}`, 'output');
+                    addOutput(`Path: ~/${dirOf(currentProject)}`, 'output');
                     addOutput(`Status: ${p.status}`, 'output');
                     addOutput(`Tech: ${p.tech.join(', ')}`, 'output');
                     if (p.url) addOutput(`URL: ${p.url}`, 'output');
@@ -1661,21 +1826,10 @@
                 }
             } else if (mainCmd === 'open' || mainCmd === 'cat') {
                 if (arg) {
-                    const a = arg.replace(/\/$/, '');
-                    if (a.indexOf('/') !== -1) {                       // dir/file
-                        const bits = a.split('/');
-                        if (projects[bits[0]] && fsFiles(bits[0]).indexOf(bits[1]) !== -1) {
-                            window.openFile(bits[0], bits[1]);
-                            addOutput('Opening ' + a + ' ...', 'output-success');
-                        } else {
-                            addOutput(mainCmd + ': no such file: ' + arg, 'output-error');
-                        }
-                    } else if (projects[a]) {                          // a directory: open its README
-                        window.openFile(a);
-                        addOutput('Opening ' + a + '/README.md ...', 'output-success');
-                    } else if (cwd.length && fsFiles(cwd[0]).indexOf(a) !== -1) {
-                        window.openFile(cwd[0], a);
-                        addOutput('Opening ' + cwd[0] + '/' + a + ' ...', 'output-success');
+                    const hit = resolveFile(arg);
+                    if (hit) {
+                        window.openFile(hit.key, hit.file || undefined);
+                        addOutput('Opening ' + dirOf(hit.key) + '/' + (hit.file || 'README.md') + ' ...', 'output-success');
                     } else {
                         addOutput(mainCmd + ': no such file: ' + arg, 'output-error');
                         addOutput('Type "ls" to see what is here.', 'output');
@@ -1755,7 +1909,7 @@
                         project.tech.map(function (t) { return '<span>' + t + '</span>'; }).join('') +
                     '</div>' +
                     (links ? '<h2>Links</h2><ul class="rm-links">' + links + '</ul>' : '') +
-                    '<h2>Directory</h2><pre class="rm-tree">' + key + '/\n' +
+                    '<h2>Directory</h2><pre class="rm-tree">' + dirOf(key) + '/\n' +
                         ((window.FILES && window.FILES[key]) || []).map(function (f, i, a) {
                             return (i === a.length - 1 ? '└── ' : '├── ') + f.name;
                         }).join('\n') +
@@ -1835,8 +1989,8 @@
             const breadcrumb = document.getElementById('breadcrumb');
             const explorer = document.getElementById('explorer');
 
-            /* ---- build the explorer ---- */
-            Object.keys(projects).forEach(function (key) {
+            /* ---- build the explorer, categories and all ---- */
+            function folderEl(key) {
                 const p = projects[key];
                 const folder = document.createElement('div');
                 folder.className = 'tree-folder';
@@ -1851,7 +2005,22 @@
                         '<span class="file-name">' + f.name + '</span></div>';
                 });
                 folder.innerHTML = html + '</div>';
-                explorer.appendChild(folder);
+                return folder;
+            }
+            TREE.forEach(function (node) {
+                if (node.project) { explorer.appendChild(folderEl(node.project)); return; }
+                const g = GROUPS[node.group];
+                const wrap = document.createElement('div');
+                wrap.className = 'tree-group';
+                wrap.dataset.group = node.group;
+                wrap.innerHTML = '<div class="tree-group-label" title="' + g.label + '">' +
+                    '<i class="fa-solid fa-chevron-down chev"></i>' +
+                    '<i class="fa-solid ' + g.icon + '"></i> ' + node.group +
+                    '<span class="tree-count">' + node.children.length + '</span></div>' +
+                    '<div class="tree-group-children"></div>';
+                const kids = wrap.querySelector('.tree-group-children');
+                node.children.forEach(function (k) { kids.appendChild(folderEl(k)); });
+                explorer.appendChild(wrap);
             });
 
             const WELCOME_HTML = previewFrame ? previewFrame.innerHTML : '';
@@ -1880,8 +2049,9 @@
                 if (!breadcrumb) return;
                 if (id === 'welcome') { breadcrumb.innerHTML = '<span>repository</span>'; return; }
                 const m = meta(id);
-                breadcrumb.innerHTML = '<span>repository</span> <i class="fa-solid fa-chevron-right"></i> ' +
-                    '<span>' + m.key + '</span> <i class="fa-solid fa-chevron-right"></i> ' +
+                const sep = ' <i class="fa-solid fa-chevron-right"></i> ';
+                breadcrumb.innerHTML = '<span>repository</span>' + sep +
+                    dirOf(m.key).split('/').map(function (d) { return '<span>' + d + '</span>'; }).join(sep) + sep +
                     '<span class="crumb-active"><i class="' + m.icon + '"></i> ' + m.file + '</span>';
             }
 
@@ -1965,12 +2135,9 @@
                 const item = e.target.closest('.file-item');
                 if (item) { window.openFile(item.dataset.project, item.dataset.file); return; }
                 const label = e.target.closest('.tree-folder-label');
-                if (label) {
-                    const folder = label.closest('.tree-folder');
-                    folder.classList.toggle('collapsed');
-                    const chev = label.querySelector('.chev');
-                    if (chev) chev.style.transform = folder.classList.contains('collapsed') ? 'rotate(-90deg)' : '';
-                }
+                if (label) { label.closest('.tree-folder').classList.toggle('collapsed'); return; }
+                const glabel = e.target.closest('.tree-group-label');
+                if (glabel) glabel.closest('.tree-group').classList.toggle('collapsed');
             });
 
             if (welcomeTab) welcomeTab.onclick = function () { activate('welcome'); };
@@ -2000,7 +2167,7 @@
                 const esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) {
                     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
-                Object.keys(projects).forEach(function (key) {
+                const card = function (key) {
                     const p = projects[key];
                     const art = document.createElement('article');
                     art.className = 'm-card';
@@ -2020,7 +2187,20 @@
                         '<ul class="m-tags" aria-label="Stack">' + p.tech.map(function (t) {
                             return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
                         (links ? '<div class="m-links">' + links + '</div>' : '');
-                    mp.appendChild(art);
+                    return art;
+                };
+
+                /* Same grouping as the explorer, flattened into labelled runs so
+                   the list stays one scroll with no nesting to fight. */
+                TREE.forEach(function (node) {
+                    if (node.project) { mp.appendChild(card(node.project)); return; }
+                    const g = GROUPS[node.group];
+                    const h = document.createElement('h3');
+                    h.className = 'm-group';
+                    h.innerHTML = '<i class="fa-solid ' + g.icon + '" aria-hidden="true"></i> ' + esc(g.label) +
+                        '<span>' + node.children.length + '</span>';
+                    mp.appendChild(h);
+                    node.children.forEach(function (k) { mp.appendChild(card(k)); });
                 });
 
                 /* Disciplines as disclosure panels — no dialogs to trap focus in */
@@ -2066,18 +2246,8 @@
                 });
             })();
 
-            // Folder collapse/expand
-            document.querySelectorAll('.tree-folder-label').forEach(label => {
-                label.addEventListener('click', function () {
-                    const folder = this.closest('.tree-folder');
-                    folder.classList.toggle('collapsed');
-                    const ic = this.querySelector('.fa-folder, .fa-folder-open');
-                    if (ic) {
-                        ic.classList.toggle('fa-folder');
-                        ic.classList.toggle('fa-folder-open');
-                    }
-                });
-            });
+            /* Folder collapse is handled by the delegated explorer listener
+               above; a second listener here would toggle it straight back. */
 
             // Terminal panel toggle + clear
             const termPanel = document.getElementById('termPanel');
@@ -2135,21 +2305,74 @@
               <h2>Jerome Bustarga <span>Built-in</span></h2>
               <p class="lede">Software developer working across backend services, cloud infrastructure and the front end. I build things that ship, I document them so someone else can run them, and I care about who they leave out.</p>
               <div class="about-facts">
-                <div><span class="k">Role</span><span class="v">Software Developer</span></div>
-                <div><span class="k">Focus</span><span class="v">Backend and cloud infrastructure, applied ML, full-stack</span></div>
-                <div><span class="k">Education</span><span class="v">Creighton University — BS, Computer Science &amp; Graphic Design/Film (double major), May 2026</span></div>
+                <div><span class="k">Role</span><span class="v">Software Developer · Founder, kAppit</span></div>
+                <div><span class="k">Focus</span><span class="v">Full-stack product, backend and cloud infrastructure, applied ML</span></div>
+                <div><span class="k">Based</span><span class="v">Chula Vista, California</span></div>
+                <div><span class="k">Education</span><span class="v">MS, Strategic AI &amp; Innovation — WorldQuant University (in progress) · BS, Computer Science and Graphic Design &amp; Film (double major) — Creighton University, May 2026</span></div>
                 <div><span class="k">Status</span><span class="v">Open to opportunities</span></div>
                 <div><span class="k">GitHub</span><span class="v"><a href="https://github.com/jhb09808" target="_blank" rel="noopener">@jhb09808</a></span></div>
                 <div><span class="k">Hugging Face</span><span class="v"><a href="https://huggingface.co/jhb09808" target="_blank" rel="noopener">@jhb09808</a></span></div>
               </div>
               <h3>Currently</h3>
-              <p>Building <strong>The Algorithm Mirror</strong>, a privacy-first tool that turns YouTube watch histories into interactive visualizations. It reached <strong>91.2% categorization accuracy with an 89.7% cost reduction</strong> using a hybrid AI approach.</p>
+              <p>Founding and building <strong>kAppit</strong>, a map-first community app for the Filipino diaspora — concept, research, brand, design system and full stack, on React Native, Supabase and PostGIS. The privacy model came before the product: coordinates offset per record, exact positions never leaving the server, enforced in Postgres with row-level security.</p>
+              <p>Alongside it, building React Native features at <strong>The Experts Tribe</strong>, running e-commerce and web for <strong>Cultured Kombucha Co.</strong>, and leading a nine-person team at <strong>Develop for Good</strong> building an AI staff-training tool for a youth nonprofit.</p>
             </div>
 
             <!-- Experience -->
             <div class="about-pane" data-pane="experience">
               <h2>Experience</h2>
-              <p class="lede">Five roles across software, infrastructure and design — most recently standing up a team's first cloud environment.</p>
+              <p class="lede">Nine roles across software, infrastructure and design — currently three at once, alongside building kAppit.</p>
+
+              <article class="exp-role">
+                <div class="exp-head">
+                  <span class="exp-co">The Experts Tribe</span>
+                  <span class="exp-when">Nov 2026 – present</span>
+                </div>
+                <div class="exp-title">Frontend Developer Intern</div>
+                <div class="exp-meta">New York, NY (Remote) · Part-time</div>
+                <ul class="exp-list">
+                  <li>Build <strong>React Native</strong> mobile app features and integrate backend REST APIs for a startup.</li>
+                </ul>
+              </article>
+
+              <article class="exp-role">
+                <div class="exp-head">
+                  <span class="exp-co">Cultured Kombucha Co.</span>
+                  <span class="exp-when">Nov 2026 – present</span>
+                </div>
+                <div class="exp-title">Web Development &amp; E-Commerce Specialist</div>
+                <div class="exp-meta">Traverse City, MI (Remote) · Part-time, ~10 hrs/week</div>
+                <ul class="exp-list">
+                  <li>Support website development, maintenance and e-commerce for a craft kombucha brand, reporting to the CEO.</li>
+                </ul>
+              </article>
+
+              <article class="exp-role">
+                <div class="exp-head">
+                  <span class="exp-co">Develop for Good</span>
+                  <span class="exp-when">Oct 2026 – present</span>
+                </div>
+                <div class="exp-title">Technical Manager <span class="exp-tag">Volunteer</span></div>
+                <div class="exp-meta">Remote</div>
+                <ul class="exp-list">
+                  <li>Lead technical delivery for a <strong>nine-person team</strong> — three engineers, three designers, a product manager and a design manager — building an AI staff-training tool for America SCORES Bay Area, a youth nonprofit.</li>
+                  <li>Run team meetings, assign engineering tasks and review code, and communicate directly with the nonprofit client alongside the product and design managers.</li>
+                </ul>
+              </article>
+
+              <article class="exp-role">
+                <div class="exp-head">
+                  <span class="exp-co">NEX2</span>
+                  <span class="exp-when">Aug – Oct 2026</span>
+                </div>
+                <div class="exp-title">Application Developer</div>
+                <div class="exp-meta">Miami, FL (Remote) · Part-time, 20 hrs/week</div>
+                <ul class="exp-list">
+                  <li>Rebuilt the mobile and desktop front end of a proximity-based networking app in <strong>React, Vite and Tailwind</strong> to new designs: live radar map, messaging, onboarding, leaderboard, alerts, profile, settings and premium screens.</li>
+                  <li>Implemented <strong>Stripe Checkout</strong> subscriptions with server-side activation that verifies payment and reads the plan tier from Stripe's own record, so clients cannot spoof or upgrade their own plan.</li>
+                  <li>Built ID-based age verification on <strong>Stripe Identity</strong> behind a feature flag, with server-only verdicts, no document data retained, and tests covering account mismatch and under-18 cases.</li>
+                </ul>
+              </article>
 
               <article class="exp-role">
                 <div class="exp-head">
@@ -2231,7 +2454,7 @@
               <article class="exp-role">
                 <div class="exp-head">
                   <span class="exp-co">Creighton iJay Store</span>
-                  <span class="exp-when">Jan – May 2025</span>
+                  <span class="exp-when">Jan – Dec 2025</span>
                 </div>
                 <div class="exp-title">Web Developer</div>
                 <div class="exp-meta">Apple Authorized Campus Store · Omaha, NE · 10 hrs/week</div>
@@ -2261,17 +2484,17 @@
               <h3>Languages</h3>
               <div class="about-tags"><span>Java</span><span>C#</span><span>C</span><span>Python</span><span>JavaScript</span><span>TypeScript</span><span>PHP</span><span>SQL</span><span>HTML</span><span>CSS</span></div>
               <h3>Cloud &amp; Infrastructure</h3>
-              <div class="about-tags"><span>AWS ECS Fargate</span><span>RDS</span><span>S3</span><span>ALB</span><span>ECR</span><span>IAM</span><span>ACM</span><span>CloudWatch</span><span>Docker</span></div>
+              <div class="about-tags"><span>AWS ECS Fargate</span><span>RDS</span><span>S3</span><span>ALB</span><span>ECR</span><span>IAM</span><span>ACM</span><span>CloudWatch</span><span>Docker</span><span>Supabase</span></div>
               <h3>Backend</h3>
-              <div class="about-tags"><span>Spring Boot</span><span>Django</span><span>Flask</span><span>REST APIs</span><span>MySQL</span><span>MongoDB</span><span>SQLite</span><span>HSQLDB</span><span>Data modeling</span><span>Normalization (BCNF)</span><span>Scheduled jobs</span></div>
+              <div class="about-tags"><span>Spring Boot</span><span>Django</span><span>Flask</span><span>REST APIs</span><span>PostgreSQL / PostGIS</span><span>Row-level security</span><span>MySQL</span><span>MongoDB</span><span>SQLite</span><span>HSQLDB</span><span>Data modeling</span><span>Normalization (BCNF)</span><span>Scheduled jobs</span></div>
               <h3>Security &amp; Identity</h3>
-              <div class="about-tags"><span>OAuth 2.0</span><span>Microsoft Entra ID</span><span>TLS / HTTPS</span><span>Certificate signing</span><span>Scoped IAM roles</span></div>
+              <div class="about-tags"><span>OAuth 2.0</span><span>Microsoft Entra ID</span><span>TLS / HTTPS</span><span>Certificate signing</span><span>Scoped IAM roles</span><span>Stripe Checkout</span><span>Stripe Identity</span></div>
               <h3>Frontend &amp; Mobile</h3>
-              <div class="about-tags"><span>React</span><span>React Native</span><span>Expo</span><span>p5.js</span><span>GSAP</span><span>Canvas API</span><span>Chrome Extensions (MV3)</span><span>WordPress</span><span>Shopify</span><span>Liquid</span><span>Elementor</span><span>Bricks Builder</span></div>
+              <div class="about-tags"><span>React</span><span>React Native</span><span>Expo</span><span>TypeScript</span><span>Vite</span><span>Tailwind CSS</span><span>MapLibre GL</span><span>PWAs</span><span>p5.js</span><span>GSAP</span><span>Canvas API</span><span>Chrome Extensions (MV3)</span><span>WordPress</span><span>Shopify</span><span>Liquid</span><span>Elementor</span><span>Bricks Builder</span></div>
               <h3>Game &amp; Real-time 3D</h3>
               <div class="about-tags"><span>Unity</span><span>C#</span><span>Three.js</span><span>WebGL</span></div>
               <h3>AI &amp; Data</h3>
-              <div class="about-tags"><span>scikit-learn</span><span>Anomaly detection</span><span>Isolation Forest</span><span>RAG</span><span>Embeddings</span><span>sentence-transformers</span><span>Hugging Face</span><span>Gemini API</span><span>pandas</span><span>Data visualization</span><span>Prompt design</span></div>
+              <div class="about-tags"><span>scikit-learn</span><span>Anomaly detection</span><span>Isolation Forest</span><span>RAG</span><span>Embeddings</span><span>sentence-transformers</span><span>Hugging Face</span><span>LLM APIs</span><span>Gemini API</span><span>Claude Code</span><span>GitHub Copilot</span><span>pandas</span><span>Data visualization</span><span>Prompt design</span></div>
               <h3>Practice</h3>
               <div class="about-tags"><span>Git</span><span>Code review</span><span>Technical documentation</span><span>Deployment runbooks</span></div>
               <h3>Design</h3>
@@ -2316,9 +2539,9 @@
               </div>
               <h3>Selected live projects</h3>
               <div class="about-facts">
+                <div><span class="k">kAppit</span><span class="v"><a href="https://jeromebustarga.com/kAppit/" target="_blank" rel="noopener">jeromebustarga.com/kAppit &#8599;</a></span></div>
+                <div><span class="k">Flood Watch PH</span><span class="v"><a href="https://floodwatch.jeromebustarga.com" target="_blank" rel="noopener">floodwatch.jeromebustarga.com &#8599;</a></span></div>
                 <div><span class="k">Algorithm Mirror</span><span class="v"><a href="https://jeromebustarga.github.io/algorithm-mirror/" target="_blank" rel="noopener">Try the tool &#8599;</a></span></div>
-                <div><span class="k">Race2Space</span><span class="v"><a href="https://race2space.pythonanywhere.com" target="_blank" rel="noopener">race2space.pythonanywhere.com &#8599;</a></span></div>
-                <div><span class="k">Uplift</span><span class="v"><a href="https://upliftksmo.pythonanywhere.com" target="_blank" rel="noopener">upliftksmo.pythonanywhere.com &#8599;</a></span></div>
               </div>
             </div>
           </div>
