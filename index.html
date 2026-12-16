@@ -1562,9 +1562,11 @@
             { project: 'floodwatch' },
             { project: 'mirror' },
             { project: 'pandelino' },
-            { group: 'django',  children: ['uplift', 'r2s'] },
-            { group: 'shopify', children: ['ijay'] },
-            { group: 'fun',     children: ['decay', 'ledger', 'koneksyon'] }
+            /* These three open on click; the headline work above them is what
+               should be on screen when the page loads. */
+            { group: 'django',  children: ['uplift', 'r2s'],               closed: true },
+            { group: 'shopify', children: ['ijay'],                        closed: true },
+            { group: 'fun',     children: ['decay', 'ledger', 'koneksyon'], closed: true }
         ];
 
         /* A project left out of TREE would silently disappear from the whole
@@ -2011,7 +2013,7 @@
                 if (node.project) { explorer.appendChild(folderEl(node.project)); return; }
                 const g = GROUPS[node.group];
                 const wrap = document.createElement('div');
-                wrap.className = 'tree-group';
+                wrap.className = 'tree-group' + (node.closed ? ' collapsed' : '');
                 wrap.dataset.group = node.group;
                 wrap.innerHTML = '<div class="tree-group-label" title="' + g.label + '">' +
                     '<i class="fa-solid fa-chevron-down chev"></i>' +
@@ -2113,8 +2115,20 @@
                 relabelTabs();
             }
 
+            /* A file opened from the terminal, a deep link or the Welcome list
+               may sit inside a category that starts closed — open it, so the
+               tree always shows where the active tab came from. */
+            function revealIn(key) {
+                const g = groupOf(key);
+                const wrap = g && explorer.querySelector('[data-group="' + g + '"]');
+                if (wrap) wrap.classList.remove('collapsed');
+                const folder = explorer.querySelector('[data-folder="' + key + '"]');
+                if (folder) folder.classList.remove('collapsed');
+            }
+
             window.openFile = function (key, file) {
                 if (!projects[key]) return;
+                revealIn(key);
                 const list = FILES[key] || [];
                 if (!file) file = list[0].name;
                 if (!list.some(function (f) { return f.name === file; })) return;
